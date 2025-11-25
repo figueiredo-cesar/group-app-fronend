@@ -1,0 +1,82 @@
+<div class="auth-container">
+<div class="auth-form">
+  <!-- Header da autenticação -->
+  <header class="auth-header">
+    <h1>Bem-vindo de volta</h1>
+    <p>Faça login para acessar seus grupos e atividades</p>
+  </header>
+
+  <!-- Formulário de login -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate aria-label="Formulário de login">
+    <!-- Campo de email -->
+    <div class="form-group">
+      <div class="input-group">
+        <label for="email" class="required">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Digite seu email"
+          required
+          autocomplete="email"
+          aria-describedby="email-error"
+          aria-invalid="false"
+          formControlName="email"
+        />
+        <div id="email-error" class="input-error" role="alert" aria-live="polite" hidden>
+          <!-- Mensagem de erro será inserida aqui via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Campo de senha -->
+    <div class="form-group">
+      <div class="input-group">
+        <label for="password" class="required">Senha</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Digite sua senha"
+          required
+          autocomplete="current-password"
+          aria-describedby="password-error"
+          aria-invalid="false"
+          formControlName="password"
+        />
+        <div id="password-error" class="input-error" role="alert" aria-live="polite" hidden>
+          <!-- Mensagem de erro será inserida aqui via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensagem de erro geral -->
+    <div id="login-error" class="input-error" role="alert" aria-live="polite" hidden>
+      <!-- Mensagem de erro geral será inserida aqui via JavaScript -->
+    </div>
+
+    <!-- Botão de login -->
+    <div class="form-group">
+      <button
+        type="submit"
+        class="btn-primary btn-block"
+        id="loginButton"
+        aria-describedby="login-status"
+      >
+        <span id="login-button-text">Entrar</span>
+        <span id="login-spinner" class="loading-spinner" hidden aria-hidden="true">
+          <!-- Spinner será mostrado durante o carregamento -->
+        </span>
+      </button>
+      <div id="login-status" class="sr-only" aria-live="polite">
+        <!-- Status do login para leitores de tela -->
+      </div>
+    </div>
+  </form>
+
+  <!-- Footer da autenticação -->
+  <footer class="auth-footer">
+    <a href="#" class="auth-link" id="forgotPassword"> Esqueceu sua senha? </a>
+  </footer>
+</div>
+</div>
