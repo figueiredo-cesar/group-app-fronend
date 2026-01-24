@@ -1,0 +1,83 @@
+<mat-dialog-content>
+  <form [formGroup]="form" id="criar-grupo-form" (ngSubmit)="onSubmit()" class="auth-form">
+    <!-- Informações básicas do grupo -->
+    <div class="form-section">
+      <h2>Informações do Grupo</h2>
+
+      <div class="form-group">
+        <label for="nome-grupo" class="form-label">Nome do Grupo *</label>
+        <div class="input-group">
+          <input type="text" formControlName="title" class="form-input"
+            placeholder="Ex: Família Silva, Amigos da Faculdade" required maxlength="50"
+            aria-describedby="nome-grupo-error">
+          <div id="nome-grupo-error" class="error-message" role="alert" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="descricao-grupo" class="form-label">Descrição</label>
+        <div class="input-group">
+          <textarea formControlName="description" class="form-textarea"
+            placeholder="Descreva o propósito do grupo (opcional)" maxlength="200" rows="3"
+            aria-describedby="descricao-grupo-counter"></textarea>
+          <div class="form-helper">
+            <span id="descricao-grupo-counter" class="char-counter">0/200</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção de membros -->
+    <div class="form-section">
+      <h2>Membros do Grupo</h2>
+      <p class="form-description">Adicione pessoas ao seu grupo. Você pode adicionar mais membros depois.</p>
+
+      <div class="member-selector">
+        <div class="form-group">
+          <label for="email-membro" class="form-label">Adicionar Membro</label>
+          <div class="input-group">
+            <div class="input-with-button">
+              <input type="email" id="email-membro" name="emailMembro" class="form-input"
+                placeholder="Digite o email do membro" aria-describedby="email-membro-error">
+              <button type="button" id="btn-adicionar-membro" class="btn-secondary" aria-label="Adicionar membro">
+                Adicionar
+              </button>
+            </div>
+            <div id="email-membro-error" class="error-message" role="alert" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Lista de membros adicionados -->
+        <div class="members-list" id="members-list">
+          <h3 class="members-title">Membros Adicionados</h3>
+          <div class="members-grid" id="members-grid">
+            <!-- Criador do grupo (sempre presente) -->
+            <div class="member-item creator" data-member-id="creator">
+              <div class="member-avatar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="member-info">
+                <span class="member-name">Você</span>
+                <span class="member-role">Criador</span>
+              </div>
+            </div>
+            <!-- Membros adicionados aparecerão aqui -->
+          </div>
+          <div class="empty-members" id="empty-members">
+            <p>Nenhum membro adicionado ainda. Use o campo acima para convidar pessoas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton mat-dialog-close>Cancelar</button>
+  <button matButton form="criar-grupo-form" type="submit">Criar</button>
+</mat-dialog-actions>

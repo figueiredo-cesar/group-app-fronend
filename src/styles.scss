@@ -1,3 +1,38 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
 // ===================================
 // SISTEMA DE GRUPOS E ATIVIDADES
 // Arquivo principal de estilos
@@ -91,39 +126,21 @@ body {
 }
 
 // Links
-a {
-  color: var(--primary-blue);
-  text-decoration: none;
-  transition: color var(--transition-normal);
+// a {
+//   color: var(--primary-blue);
+//   text-decoration: none;
+//   transition: color var(--transition-normal);
 
-  &:hover {
-    color: var(--primary-dark);
-  }
+//   &:hover {
+//     color: var(--primary-dark);
+//   }
 
-  &:focus {
-    outline: 2px solid var(--primary-blue);
-    outline-offset: 2px;
-  }
-}
+//   &:focus {
+//     outline: 2px solid var(--primary-blue);
+//     outline-offset: 2px;
+//   }
+// }
 
-// Botões
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-  transition: all var(--transition-normal);
-
-  &:focus {
-    outline: 2px solid var(--primary-blue);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-}
 
 // Inputs
 input, textarea, select {
@@ -1344,10 +1361,10 @@ ul, ol {
   .header-content {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     max-width: 1200px;
-    margin: 0 auto;
     padding: 0 var(--spacing-lg);
+    width: 100%;
 
     .header-left {
       display: flex;
@@ -2487,6 +2504,7 @@ ul, ol {
 // Form Section - Seções do formulário
 .form-section {
   margin-bottom: var(--spacing-2xl);
+  padding: var(--spacing-md);
 
   &:last-child {
     margin-bottom: 0;
@@ -4244,3 +4262,6 @@ ul, ol {
     animation: none !important;
   }
 }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

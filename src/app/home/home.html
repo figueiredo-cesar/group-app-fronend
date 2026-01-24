@@ -2,15 +2,15 @@
 
 <nav class="nav-bar" role="navigation" aria-label="Navegação principal">
   <div class="nav-content">
-    <a routerLink="/home" class="nav-item">
+    <a routerLink="/home/groups" class="nav-item" routerLinkActive="nav-item-active" [routerLinkActiveOptions]="{ exact: false }">
       <span class="nav-icon" aria-hidden="true">🏠</span>
       <span class="nav-label">Grupos</span>
     </a>
-    <a href="#" class="nav-item nav-item-active" aria-current="page">
+    <a routerLink="/home/tasks" class="nav-item" routerLinkActive="nav-item-active" [routerLinkActiveOptions]="{ exact: false }">
       <span class="nav-icon" aria-hidden="true">✓</span>
       <span class="nav-label">Atividades</span>
     </a>
-    <a href="#" class="nav-item">
+    <a routerLink="/home/profile" class="nav-item" routerLinkActive="nav-item-active" [routerLinkActiveOptions]="{ exact: false }">
       <span class="nav-icon" aria-hidden="true">👤</span>
       <span class="nav-label">Perfil</span>
     </a>

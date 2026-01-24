@@ -1,0 +1,65 @@
+<header class="header-section">
+  <div class="header-content">
+    <div class="header-title">
+      <h1 class="page-title">Meus Grupos</h1>
+    </div>
+
+    <div class="header-right">
+      <div class="header-actions">
+        <button (click)="openCreateGroupDialog()" class="btn-primary" id="criar-grupo-btn" aria-label="Criar novo grupo">
+          <span class="btn-icon">+</span>
+          Criar Grupo
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="container">
+    <!-- Groups Grid -->
+    <section class="groups-section" aria-label="Lista de grupos">
+      <div class="groups-grid" id="groups-grid">
+      @for(group of groups; track group.id){
+          <div class="group-card" [routerLink]="['/home/groups', group.id]">
+            <div class="group-card-header">
+              <h3 class="group-name">{{group.title}}</h3>
+              <div class="group-stats">
+                <!-- <span class="stat-item">
+                  <span class="stat-icon" aria-hidden="true">👥</span>
+                  <span class="stat-value">4 membros</span>
+                </span> -->
+              </div>
+            </div>
+            <div class="group-card-body">
+              <p class="group-description">{{group.description}}</p>
+            </div>
+            <div class="group-card-footer">
+              <div class="activity-stats">
+                <!-- <span class="activity-stat pending">
+                  <span class="status-badge status-pending"></span>
+                  3 pendentes
+                </span>
+                <span class="activity-stat completed">
+                  <span class="status-badge status-completed"></span>
+                  5 concluídas
+                </span> -->
+              </div>
+            </div>
+          </div>
+        }
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-state-icon" aria-hidden="true">📋</div>
+          <h3 class="empty-state-title">Nenhum grupo encontrado</h3>
+          <p class="empty-state-description">
+            Crie seu primeiro grupo para começar a organizar atividades com amigos e família.
+          </p>
+          <button class="btn-primary" onclick="document.getElementById('criar-grupo-btn').click()">
+            Criar Primeiro Grupo
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

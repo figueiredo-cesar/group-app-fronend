@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
-import {FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
-import { AuthStore } from '../../services/auth-store';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthStore } from '../../services/auth-store';
 
 
 @Component({
@@ -29,7 +29,6 @@ export class Login {
 
     this.authStore.signin(this.form.getRawValue()).subscribe({
       next: () => {
-        console.log('Login realizado!');
         this.router.navigate(['home'])
       },
       error: () => {
