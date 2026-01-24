@@ -1,0 +1,183 @@
+    <header class="header-section">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="header-back" onclick="history.back()" aria-label="Voltar para lista de grupos">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="header-title">
+                    <h1 class="page-title" id="group-name">Carregando...</h1>
+                    <div class="header-subtitle" id="group-description">Carregando informações do grupo...</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="btn-secondary" id="btn-editar-grupo" aria-label="Editar grupo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Editar
+                    </button>
+                    <button class="btn-primary" id="btn-criar-atividade" aria-label="Criar nova atividade">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Nova Atividade
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Group Header with Basic Info -->
+            <section class="group-header-section" aria-label="Informações do grupo">
+                <div class="group-header-card">
+                    <div class="group-avatar-section">
+                        <div class="group-avatar" id="group-avatar">
+                            <span id="group-initials">GR</span>
+                        </div>
+                        <div class="group-stats-summary">
+                            <div class="stat-item">
+                                <span class="stat-value" id="members-count">0</span>
+                                <span class="stat-label">Membros</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="activities-count">0</span>
+                                <span class="stat-label">Atividades</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="pending-count">0</span>
+                                <span class="stat-label">Pendentes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section class="members-section" aria-label="Membros do grupo">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.7018C21.7033 16.0495 20.9999 15.5902 20.2 15.3993" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13C16.8003 3.32088 17.5037 3.78014 18.0098 4.43242C18.5159 5.08471 18.8002 5.89543 18.8002 6.73C18.8002 7.56457 18.5159 8.37529 18.0098 9.02758C17.5037 9.67986 16.8003 10.1391 16 10.33" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Membros
+                    </h2>
+                    <div class="section-actions">
+                        <button class="btn-text" id="btn-adicionar-membro" aria-label="Adicionar novo membro">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20 8V14M17 11H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="members-grid" id="members-grid">
+                    <!-- Members will be dynamically inserted here -->
+
+                    <!-- Loading state for members -->
+                    <div class="members-loading" id="members-loading">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">Carregando membros...</p>
+                    </div>
+
+                    <!-- Empty state for members -->
+                    <div class="members-empty" id="members-empty" style="display: none;">
+                        <div class="empty-state-icon" aria-hidden="true">👥</div>
+                        <h3 class="empty-state-title">Nenhum membro encontrado</h3>
+                        <p class="empty-state-description">
+                            Este grupo ainda não possui membros além do criador.
+                        </p>
+                        <button class="btn-primary" onclick="document.getElementById('btn-adicionar-membro').click()">
+                            Adicionar Primeiro Membro
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities Section -->
+            <section class="activities-section" aria-label="Atividades do grupo">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C13.1045 3 14.1677 3.17971 15.1613 3.51361" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Atividades
+                    </h2>
+                    <div class="section-actions">
+                        <div class="activities-filter">
+                            <button class="filter-btn active" data-status="all" aria-label="Mostrar todas as atividades">
+                                Todas
+                                <span class="filter-count" id="count-all">0</span>
+                            </button>
+                            <button class="filter-btn" data-status="pending" aria-label="Mostrar atividades pendentes">
+                                Pendentes
+                                <span class="filter-count" id="count-pending">0</span>
+                            </button>
+                            <button class="filter-btn" data-status="completed" aria-label="Mostrar atividades concluídas">
+                                Concluídas
+                                <span class="filter-count" id="count-completed">0</span>
+                            </button>
+                            <button class="filter-btn" data-status="not-completed" aria-label="Mostrar atividades não realizadas">
+                                Não Realizadas
+                                <span class="filter-count" id="count-not-completed">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities organized by status -->
+                <div class="activities-container">
+                    <!-- All Activities -->
+                    <div class="activities-list" id="activities-all">
+                        <!-- Activities will be dynamically inserted here -->
+
+                        <!-- Loading state for activities -->
+                        <div class="activities-loading" id="activities-loading">
+                            <div class="loading-spinner"></div>
+                            <p class="loading-text">Carregando atividades...</p>
+                        </div>
+
+                        <!-- Empty state for activities -->
+                        <div class="activities-empty" id="activities-empty" style="display: none;">
+                            <div class="empty-state-icon" aria-hidden="true">📋</div>
+                            <h3 class="empty-state-title">Nenhuma atividade encontrada</h3>
+                            <p class="empty-state-description">
+                                Este grupo ainda não possui atividades. Crie a primeira atividade para começar a organizar tarefas.
+                            </p>
+                            <button class="btn-primary" onclick="document.getElementById('btn-criar-atividade').click()">
+                                Criar Primeira Atividade
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pending Activities -->
+                    <div class="activities-list" id="activities-pending" style="display: none;">
+                        <!-- Pending activities will be shown here -->
+                    </div>
+
+                    <!-- Completed Activities -->
+                    <div class="activities-list" id="activities-completed" style="display: none;">
+                        <!-- Completed activities will be shown here -->
+                    </div>
+
+                    <!-- Not Completed Activities -->
+                    <div class="activities-list" id="activities-not-completed" style="display: none;">
+                        <!-- Not completed activities will be shown here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
